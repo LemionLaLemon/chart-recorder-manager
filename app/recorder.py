@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Native (Qt/QPainter) port of the DX1000-style recorder UI. No web, no network.
+"""Native (Qt/QPainter) chart recorder UI. No web, no network.
 
 Live CPU / RAM / temperature come from this machine via psutil.
 Layout comes from layout.json (generated from the original Figma export).

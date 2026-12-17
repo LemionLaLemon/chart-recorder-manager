@@ -1,8 +1,8 @@
 # chart-recorder-manager
 
-A native (Qt, no web) desktop recreation of a DX1000-style paperless chart recorder.
+A native (Qt, no web) desktop chart recorder.
 It plots **this machine's** CPU usage, RAM usage and CPU temperature as scrolling traces,
-with the recorder's soft keys, menus, V-window editor and CSV logging. The UI layout
+with soft keys, menus, V-window editor and CSV logging. The UI layout
 comes from a Figma export of the original panel.
 
 ## Features
