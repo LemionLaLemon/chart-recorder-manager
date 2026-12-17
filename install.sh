@@ -6,7 +6,7 @@ mkdir -p "$HOME/.local/share/applications"
 cat > "$HOME/.local/share/applications/chart-recorder-manager.desktop" <<EOT
 [Desktop Entry]
 Type=Application
-Name=DX Recorder
+Name=Chart Recorder
 Exec=$DIR/run.sh
 Terminal=false
 Categories=Utility;

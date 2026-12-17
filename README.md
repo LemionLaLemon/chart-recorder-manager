@@ -32,6 +32,14 @@ cd chart-recorder-manager
 
 Optional: install the Inter font for a closer match to the original look; otherwise Noto Sans is used.
 
+### Floating / other window managers
+
+The window has a fixed size (set by the V-window "(PAGE) SCALE"), with the aspect ratio preserved.
+Fixed-size windows are floated automatically by most tiling WMs (i3, sway, bspwm, awesome, Hyprland);
+if yours doesn't, match on the class `dx-recorder`. **F11** lifts the size limit for fullscreen and
+centres the UI with black bars. Set `RECORDER_RESIZABLE=1` to make the window freely resizable instead.
+Tested only on Hyprland (Wayland); other WMs are untested.
+
 ### Hyprland
 
 The window's class is `dx-recorder`. Example rule (Lua config):
