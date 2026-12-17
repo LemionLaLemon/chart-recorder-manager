@@ -322,7 +322,7 @@ class Recorder(QWidget):
             return
         link = self.KEYMAP.get(k)
         if k == Qt.Key_F11:
-            self.showNormal() if self.isFullScreen() else self.showFullScreen(); return
+            self.toggle_fullscreen(); return
         if k == Qt.Key_Q:
             QApplication.quit(); return
         if link is None and Qt.Key_0 <= k <= Qt.Key_9:
@@ -577,8 +577,24 @@ class Recorder(QWidget):
         if (w, h) != (self.width(), self.height()):
             if self.isFullScreen() or self.isMaximized():
                 return                      # keep fullscreen; content stays centred
-            self.setMinimumSize(200, 167)
-            self.resize(w, h)
+            self.fit_size(w, h)
+
+    def fit_size(self, w=None, h=None):
+        """Fixed size by default: min==max size hints make tiling WMs float the window on their own.
+        RECORDER_RESIZABLE=1 keeps it freely resizable instead."""
+        s = max(0.2, min(3.0, self.settings["scale"]))
+        w, h = w or round(DESIGN_W * s), h or round(DESIGN_H * s)
+        if os.environ.get("RECORDER_RESIZABLE"):
+            self.setMinimumSize(200, 167); self.resize(w, h)
+        else:
+            self.setFixedSize(w, h)
+
+    def toggle_fullscreen(self):
+        if self.isFullScreen():
+            self.showNormal(); self.fit_size()
+        else:
+            self.setMinimumSize(0, 0); self.setMaximumSize(16777215, 16777215)
+            self.showFullScreen()
 
     def items_by(self, cls):
         if not hasattr(self, "_idx"):
